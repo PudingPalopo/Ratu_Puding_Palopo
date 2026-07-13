@@ -1,0 +1,3077 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <script>
+      window["__codeletBootstrap__"] = JSON.parse(
+        '{"A":"A","B":"20260713-01-aaff8b9"}',
+      );
+    </script>
+    <script
+      src="/_sdk/f432b76fb310b513.telemetry_sdk.js"
+      integrity="sha512-9FJQ55EKmmqhyyik8BhrMVfm0+iYYfb8uOlRsjtkxJMEI97qOVEI4PnHohDjQAtvAep0IOEpdQ64eki0sz62ug=="
+    ></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ratu Puding</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&amp;family=DM+Sans:wght@400;500;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --plum: #5e1a3f;
+        --rose: #c9497c;
+        --rose-soft: #f7d9e4;
+        --gold: #c99a4e;
+        --cream: #fff8f1;
+        --ink: #3a1f2b;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        color: var(--ink);
+      }
+      h1,
+      h2,
+      h3,
+      .font-display {
+        font-family: "Playfair Display", serif;
+      }
+      .view {
+        display: none;
+      }
+      .view.active {
+        display: block;
+        animation: fade 0.5s ease;
+      }
+      @keyframes fade {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .nav-link {
+        position: relative;
+      }
+      .nav-link.current::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -6px;
+        height: 2px;
+        background: var(--gold);
+        border-radius: 2px;
+      }
+      .prod-card {
+        transition:
+          transform 0.35s ease,
+          box-shadow 0.35s ease;
+      }
+      .prod-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 40px -18px rgba(94, 26, 63, 0.45);
+      }
+      .prod-card img {
+        transition: transform 0.6s ease;
+      }
+      .prod-card:hover img {
+        transform: scale(1.06);
+      }
+      .cat-btn.active {
+        background: var(--plum) !important;
+        color: #fff !important;
+      }
+      .step.done .step-dot {
+        background: var(--gold);
+        border-color: var(--gold);
+        color: #fff;
+      }
+      .step.done .step-line {
+        background: var(--gold);
+      }
+      .toast {
+        transition:
+          opacity 0.3s ease,
+          transform 0.3s ease;
+      }
+      .modal-bg {
+        backdrop-filter: blur(4px);
+      }
+      .fade-up {
+        animation: fade 0.6s ease both;
+      }
+      .float {
+        animation: floaty 6s ease-in-out infinite;
+      }
+      @keyframes floaty {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-14px);
+        }
+      }
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--rose-soft);
+        border-radius: 8px;
+      }
+    </style>
+    <script
+      src="/_sdk/0179d719c431a79e.data_sdk.js"
+      type="text/javascript"
+      integrity="sha512-OsRvJkI5GkC3MJQcgotQYotpzrMSX415GiKKgvYdxQEEkzD/fdchShO2FMSy0PJr/tiINMXOk5Vl2zAgg6bUiA=="
+    ></script>
+    <script
+      src="/_sdk/9432170dbd2ae0df.resizing_sdk.js"
+      type="text/javascript"
+      integrity="sha512-FeT+58sb1f9ejWPWFjCbJvTT+SDwGV+ngrHUnlO7TWEOoqwOLj6p256kO3vOL7DIWl1cIgrobiof8v2bOigwPg=="
+    ></script>
+  </head>
+  <body
+    data-template-id="__page-root"
+    class="min-h-screen"
+    style="background: linear-gradient(rgb(255, 248, 241), rgb(253, 238, 242))"
+  >
+    <div class="w-full">
+      <!-- HEADER -->
+      <header
+        class="canva-header sticky top-0 z-40 backdrop-blur bg-white/85 border-b border-rose-100 shadow-sm"
+      >
+        <nav
+          class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16 lg:h-20 gap-3"
+        >
+          <button
+            onclick="showView('home')"
+            class="flex items-center gap-2 shrink-0"
+          >
+            <span
+              class="inline-flex items-center justify-center w-9 h-9 rounded-full"
+              style="background: var(--plum); color: var(--gold)"
+              ><i data-lucide="crown" class="w-5 h-5"></i
+            ></span>
+            <span
+              data-template-id="brand-name"
+              class="canva-text font-display font-bold text-xl tracking-wide"
+              style="
+                color: rgb(94, 26, 63);
+                font-weight: 700;
+                font-style: normal;
+                font-size: 16px;
+              "
+              >RATU PUDING PALOPO</span
+            >
+          </button>
+          <div class="hidden lg:flex items-center gap-6 text-sm font-medium">
+            <button
+              onclick="showView('home')"
+              data-template-id="nav-home"
+              class="canva-link nav-link"
+              style="
+                color: rgb(94, 26, 63);
+                font-weight: 500;
+                font-style: normal;
+                font-size: 16px;
+              "
+            >
+              Home
+            </button>
+            <button
+              onclick="showView('about')"
+              data-template-id="nav-about"
+              class="canva-link nav-link"
+              style="
+                color: rgb(94, 26, 63);
+                font-weight: 500;
+                font-style: normal;
+                font-size: 16px;
+              "
+            >
+              Tentang Kami
+            </button>
+            <div class="relative group">
+              <button
+                data-template-id="nav-products"
+                class="canva-link nav-link inline-flex items-center gap-1"
+                aria-haspopup="true"
+                style="
+                  color: rgb(94, 26, 63);
+                  font-weight: 500;
+                  font-style: normal;
+                  font-size: 16px;
+                "
+              >
+                Produk
+              </button>
+              <div
+                class="absolute left-0 top-full pt-3 hidden group-hover:block group-focus-within:block"
+              >
+                <div
+                  class="bg-white rounded-xl shadow-xl border border-rose-100 py-2 w-48"
+                >
+                  <button
+                    onclick="
+                      showView('products');
+                      filterCat('all');
+                    "
+                    data-template-id="nav-products-all"
+                    class="canva-link block w-full text-left px-4 py-2 hover:bg-rose-50"
+                    style="
+                      color: rgb(94, 26, 63);
+                      font-weight: 400;
+                      font-style: normal;
+                      font-size: 16px;
+                    "
+                  >
+                    Semua Produk
+                  </button>
+                  <button
+                    onclick="
+                      showView('products');
+                      document
+                        .getElementById('cat-bar')
+                        .scrollIntoView({ behavior: 'smooth' });
+                    "
+                    data-template-id="nav-products-cat"
+                    class="canva-link block w-full text-left px-4 py-2 hover:bg-rose-50"
+                    style="
+                      color: rgb(94, 26, 63);
+                      font-weight: 400;
+                      font-style: normal;
+                      font-size: 16px;
+                    "
+                  >
+                    Kategori
+                  </button>
+                </div>
+              </div>
+            </div>
+            <button
+              onclick="showView('tracking')"
+              data-template-id="nav-tracking"
+              class="canva-link nav-link"
+              style="
+                color: rgb(94, 26, 63);
+                font-weight: 500;
+                font-style: normal;
+                font-size: 16px;
+              "
+            >
+              Tracking Pesanan
+            </button>
+            <button
+              onclick="showView('testimoni')"
+              data-template-id="nav-testimoni"
+              class="canva-link nav-link"
+              style="
+                color: rgb(94, 26, 63);
+                font-weight: 500;
+                font-style: normal;
+                font-size: 16px;
+              "
+            >
+              Testimoni
+            </button>
+            <button
+              onclick="showView('contact')"
+              data-template-id="nav-contact"
+              class="canva-link nav-link"
+              style="
+                color: rgb(94, 26, 63);
+                font-weight: 500;
+                font-style: normal;
+                font-size: 16px;
+              "
+            >
+              Kontak
+            </button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              onclick="showView('cart')"
+              class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-sm font-semibold text-white"
+              style="background: var(--rose)"
+            >
+              <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+              <span
+                data-template-id="nav-cart"
+                class="canva-link hidden sm:inline"
+                style="
+                  color: rgb(255, 255, 255);
+                  font-weight: 600;
+                  font-style: normal;
+                  font-size: 16px;
+                "
+                >Keranjang</span
+              >
+              <span
+                id="cart-badge"
+                class="absolute -top-1.5 -right-1.5 min-w-5 h-5 px-1 rounded-full bg-white text-xs font-bold flex items-center justify-center"
+                style="color: var(--plum)"
+                >0</span
+              >
+            </button>
+            <button
+              id="menu-btn"
+              class="lg:hidden p-2 rounded-lg text-plum"
+              style="color: var(--plum)"
+              aria-label="Menu"
+            >
+              <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+          </div>
+        </nav>
+        <!-- Mobile menu -->
+        <div
+          id="mobile-menu"
+          class="hidden lg:hidden border-t border-rose-100 bg-white"
+        >
+          <div class="px-4 py-3 flex flex-col gap-1 text-sm font-medium">
+            <button
+              onclick="showView('home')"
+              data-template-id="m-nav-home"
+              class="canva-link text-left py-2"
+              style="
+                color: rgb(94, 26, 63);
+                font-weight: 500;
+                font-style: normal;
+                font-size: 16px;
+              "
+            >
+              Home
+            </button>
+            <button
+              onclick="showView('about')"
+              data-template-id="m-nav-about"
+              class="canva-link text-left py-2"
+              style="
+                color: rgb(94, 26, 63);
+                font-weight: 500;
+                font-style: normal;
+                font-size: 16px;
+              "
+            >
+              Tentang Kami
+            </button>
+            <button
+              onclick="showView('products')"
+              data-template-id="m-nav-products"
+              class="canva-link text-left py-2"
+              style="
+                color: rgb(94, 26, 63);
+                font-weight: 500;
+                font-style: normal;
+                font-size: 16px;
+              "
+            >
+              Produk
+            </button>
+            <button
+              onclick="showView('cart')"
+              data-template-id="m-nav-cart"
+              class="canva-link text-left py-2"
+              style="
+                color: rgb(94, 26, 63);
+                font-weight: 500;
+                font-style: normal;
+                font-size: 16px;
+              "
+            >
+              Keranjang
+            </button>
+            <button
+              onclick="showView('checkout')"
+              data-template-id="m-nav-checkout"
+              class="canva-link text-left py-2"
+              style="
+                color: rgb(94, 26, 63);
+                font-weight: 500;
+                font-style: normal;
+                font-size: 16px;
+              "
+            >
+              Checkout
+            </button>
+            <button
+              onclick="showView('tracking')"
+              data-template-id="m-nav-tracking"
+              class="canva-link text-left py-2"
+              style="
+                color: rgb(94, 26, 63);
+                font-weight: 500;
+                font-style: normal;
+                font-size: 16px;
+              "
+            >
+              Tracking Pesanan
+            </button>
+            <button
+              onclick="showView('contact')"
+              data-template-id="m-nav-contact"
+              class="canva-link text-left py-2"
+              style="
+                color: rgb(94, 26, 63);
+                font-weight: 500;
+                font-style: normal;
+                font-size: 16px;
+              "
+            >
+              Kontak
+            </button>
+            <button
+              onclick="showView('testimoni')"
+              data-template-id="m-nav-testimoni"
+              class="canva-link text-left py-2"
+              style="
+                color: rgb(94, 26, 63);
+                font-weight: 500;
+                font-style: normal;
+                font-size: 16px;
+              "
+            >
+              Testimoni
+            </button>
+          </div>
+        </div>
+      </header>
+      <main>
+        <!-- ===================== HOME ===================== -->
+        <section id="view-home" class="view active">
+          <div class="relative overflow-hidden">
+            <div
+              class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-10 items-center py-14 lg:py-24"
+            >
+              <div class="fade-up">
+                <span
+                  data-template-id="hero-eyebrow"
+                  class="canva-tag inline-block px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase"
+                  style="
+                    background: rgb(247, 217, 228);
+                    color: rgb(94, 26, 63);
+                    font-weight: 700;
+                    font-style: normal;
+                    font-size: 16px;
+                  "
+                  >Puding Premium Buatan Rumahan</span
+                >
+                <h1
+                  data-template-id="hero-title"
+                  class="canva-text mt-5 leading-tight"
+                  style="
+                    color: rgb(94, 26, 63);
+                    font-weight: 900;
+                    font-style: normal;
+                    font-size: 54px;
+                  "
+                >
+                  Kelembutan Puding Rasa Istimewa
+                </h1>
+                <p
+                  data-template-id="hero-subtitle"
+                  class="canva-text mt-5 text-lg max-w-md"
+                  style="
+                    color: rgb(107, 74, 88);
+                    font-weight: 400;
+                    font-style: normal;
+                    font-size: 16px;
+                  "
+                >
+                  Setiap sajian dibuat dengan bahan pilihan dan cinta. Manjakan
+                  momen spesialmu bersama Ratu Puding.
+                </p>
+                <div class="mt-8 flex flex-wrap gap-3">
+                  <button
+                    onclick="showView('products')"
+                    data-template-id="hero-btn-primary"
+                    class="canva-button px-7 py-3 rounded-full font-semibold text-white shadow-lg"
+                    style="
+                      background: rgb(94, 26, 63);
+                      color: rgb(255, 255, 255);
+                      font-weight: 700;
+                      font-style: normal;
+                      font-size: 16px;
+                    "
+                  >
+                    Lihat Produk
+                  </button>
+                  <button
+                    onclick="showView('about')"
+                    data-template-id="hero-btn-secondary"
+                    class="canva-button px-7 py-3 rounded-full font-semibold border-2"
+                    style="
+                      border-color: var(--plum);
+                      color: rgb(94, 26, 63);
+                      font-weight: 700;
+                      font-style: normal;
+                      font-size: 16px;
+                    "
+                  >
+                    Tentang Kami
+                  </button>
+                </div>
+              </div>
+              <div class="relative">
+                <div
+                  class="absolute -inset-6 rounded-[2.5rem] rotate-3"
+                  style="
+                    background: linear-gradient(135deg, var(--rose-soft), #fff);
+                  "
+                ></div>
+                <img
+                  data-template-id="hero-image"
+                  loading="lazy"
+                  class="canva-image relative w-full h-[300px] sm:h-[440px] object-cover rounded-[2rem] shadow-2xl float"
+                  src="https://images.pexels.com/photos/30247016/pexels-photo-30247016.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280"
+                  alt="Puding karamel flan dengan hiasan di atas meja kayu"
+                />
+              </div>
+            </div>
+          </div>
+          <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 py-8 grid sm:grid-cols-3 gap-6"
+          >
+            <article
+              class="canva-card bg-white rounded-2xl p-6 shadow-sm border border-rose-50 text-center"
+            >
+              <span
+                class="inline-flex w-12 h-12 items-center justify-center rounded-xl mb-3"
+                style="background: var(--rose-soft); color: var(--plum)"
+                ><i data-lucide="sparkles" class="w-6 h-6"></i
+              ></span>
+              <h3
+                data-template-id="feature-1-title"
+                class="canva-text font-bold text-lg"
+                style="
+                  color: rgb(94, 26, 63);
+                  font-weight: 700;
+                  font-style: normal;
+                  font-size: 19px;
+                "
+              >
+                Bahan Premium
+              </h3>
+              <p
+                data-template-id="feature-1-desc"
+                class="canva-text mt-2 text-sm"
+                style="
+                  color: rgb(107, 74, 88);
+                  font-weight: 400;
+                  font-style: normal;
+                  font-size: 16px;
+                "
+              >
+                Susu segar dan bahan berkualitas tanpa pengawet berlebih.
+              </p>
+            </article>
+            <article
+              class="canva-card bg-white rounded-2xl p-6 shadow-sm border border-rose-50 text-center"
+            >
+              <span
+                class="inline-flex w-12 h-12 items-center justify-center rounded-xl mb-3"
+                style="background: var(--rose-soft); color: var(--plum)"
+                ><i data-lucide="leaf" class="w-6 h-6"></i
+              ></span>
+              <h3
+                data-template-id="feature-2-title"
+                class="canva-text font-bold text-lg"
+                style="
+                  color: rgb(94, 26, 63);
+                  font-weight: 700;
+                  font-style: normal;
+                  font-size: 19px;
+                "
+              >
+                Segar Setiap Hari
+              </h3>
+              <p
+                data-template-id="feature-2-desc"
+                class="canva-text mt-2 text-sm"
+                style="
+                  color: rgb(107, 74, 88);
+                  font-weight: 400;
+                  font-style: normal;
+                  font-size: 16px;
+                "
+              >
+                Dibuat fresh sesuai pesanan agar tekstur tetap lembut.
+              </p>
+            </article>
+            <article
+              class="canva-card bg-white rounded-2xl p-6 shadow-sm border border-rose-50 text-center"
+            >
+              <span
+                class="inline-flex w-12 h-12 items-center justify-center rounded-xl mb-3"
+                style="background: var(--rose-soft); color: var(--plum)"
+                ><i data-lucide="truck" class="w-6 h-6"></i
+              ></span>
+              <h3
+                data-template-id="feature-3-title"
+                class="canva-text font-bold text-lg"
+                style="
+                  color: rgb(94, 26, 63);
+                  font-weight: 700;
+                  font-style: normal;
+                  font-size: 19px;
+                "
+              >
+                Antar Cepat
+              </h3>
+              <p
+                data-template-id="feature-3-desc"
+                class="canva-text mt-2 text-sm"
+                style="
+                  color: rgb(107, 74, 88);
+                  font-weight: 400;
+                  font-style: normal;
+                  font-size: 16px;
+                "
+              >
+                Pengiriman aman dan tepat waktu ke lokasi Anda.
+              </p>
+            </article>
+          </div>
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+            <div
+              class="canva-banner rounded-3xl p-8 sm:p-12 text-center"
+              style="background: linear-gradient(135deg, var(--plum), #8a2d5f)"
+            >
+              <h2
+                data-template-id="home-cta-title"
+                class="canva-text text-white"
+                style="
+                  color: rgb(255, 255, 255);
+                  font-weight: 700;
+                  font-style: normal;
+                  font-size: 24px;
+                "
+              >
+                Pesan Sekarang, Rasakan Bedanya
+              </h2>
+              <p
+                data-template-id="home-cta-text"
+                class="canva-text mt-3 text-white/85 max-w-xl mx-auto"
+                style="
+                  color: rgb(255, 255, 255);
+                  font-weight: 400;
+                  font-style: normal;
+                  font-size: 16px;
+                "
+              >
+                Cocok untuk hadiah, arisan, atau camilan keluarga. Yuk mulai
+                pesananmu!
+              </p>
+              <button
+                onclick="showView('products')"
+                data-template-id="home-cta-btn"
+                class="canva-button mt-6 px-8 py-3 rounded-full font-bold"
+                style="
+                  background: rgb(201, 154, 78);
+                  color: rgb(58, 31, 15);
+                  font-weight: 700;
+                  font-style: normal;
+                  font-size: 16px;
+                "
+              >
+                Belanja Puding
+              </button>
+            </div>
+          </div>
+        </section>
+        <!-- ===================== ABOUT ===================== -->
+        <section id="view-about" class="view">
+          <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 py-14 lg:py-20 grid lg:grid-cols-2 gap-12 items-center"
+          >
+            <div class="relative order-2 lg:order-1">
+              <img
+                data-template-id="about-image"
+                loading="lazy"
+                class="canva-image w-full h-[320px] sm:h-[440px] object-cover rounded-[2rem] shadow-xl"
+                src="https://images.pexels.com/photos/29198587/pexels-photo-29198587.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
+                alt="Tangan membuat dessert puding berlapis di dapur"
+              />
+            </div>
+            <div class="order-1 lg:order-2">
+              <span
+                data-template-id="about-eyebrow"
+                class="canva-tag inline-block px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase"
+                style="
+                  background: rgb(247, 217, 228);
+                  color: rgb(94, 26, 63);
+                  font-weight: 700;
+                  font-style: normal;
+                  font-size: 16px;
+                "
+                >Tentang Kami</span
+              >
+              <h2
+                data-template-id="about-title"
+                class="canva-text mt-4"
+                style="
+                  color: rgb(94, 26, 63);
+                  font-weight: 700;
+                  font-style: normal;
+                  font-size: 24px;
+                "
+              >
+                Cerita di Balik Ratu Puding
+              </h2>
+              <p
+                data-template-id="about-p1"
+                class="canva-text mt-5"
+                style="
+                  color: rgb(92, 64, 72);
+                  font-weight: 400;
+                  font-style: normal;
+                  font-size: 16px;
+                "
+              >
+                Ratu Puding lahir dari kecintaan pada dessert rumahan. Berawal
+                dari dapur kecil, kami berkomitmen menghadirkan puding lembut
+                dengan rasa autentik.
+              </p>
+              <p
+                data-template-id="about-p2"
+                class="canva-text mt-4"
+                style="
+                  color: rgb(92, 64, 72);
+                  font-weight: 400;
+                  font-style: normal;
+                  font-size: 16px;
+                "
+              >
+                Kami percaya setiap gigitan harus terasa istimewa. Karena itu,
+                kami memilih bahan terbaik dan meraciknya dengan sepenuh hati
+                untuk pelanggan setia kami.
+              </p>
+              <div class="mt-8 grid grid-cols-3 gap-4">
+                <div class="text-center">
+                  <div
+                    data-template-id="stat-1-num"
+                    class="canva-text font-display font-bold text-3xl"
+                    style="
+                      color: rgb(201, 73, 124);
+                      font-weight: 700;
+                      font-style: normal;
+                      font-size: 16px;
+                    "
+                  >
+                    5K+
+                  </div>
+                  <div
+                    data-template-id="stat-1-label"
+                    class="canva-text text-xs mt-1"
+                    style="
+                      color: rgb(107, 74, 88);
+                      font-weight: 400;
+                      font-style: normal;
+                      font-size: 16px;
+                    "
+                  >
+                    Pesanan Terkirim
+                  </div>
+                </div>
+                <div class="text-center">
+                  <div
+                    data-template-id="stat-2-num"
+                    class="canva-text font-display font-bold text-3xl"
+                    style="
+                      color: rgb(201, 73, 124);
+                      font-weight: 700;
+                      font-style: normal;
+                      font-size: 16px;
+                    "
+                  >
+                    20+
+                  </div>
+                  <div
+                    data-template-id="stat-2-label"
+                    class="canva-text text-xs mt-1"
+                    style="
+                      color: rgb(107, 74, 88);
+                      font-weight: 400;
+                      font-style: normal;
+                      font-size: 16px;
+                    "
+                  >
+                    Varian Rasa
+                  </div>
+                </div>
+                <div class="text-center">
+                  <div
+                    data-template-id="stat-3-num"
+                    class="canva-text font-display font-bold text-3xl"
+                    style="
+                      color: rgb(201, 73, 124);
+                      font-weight: 700;
+                      font-style: normal;
+                      font-size: 16px;
+                    "
+                  >
+                    4.9
+                  </div>
+                  <div
+                    data-template-id="stat-3-label"
+                    class="canva-text text-xs mt-1"
+                    style="
+                      color: rgb(107, 74, 88);
+                      font-weight: 400;
+                      font-style: normal;
+                      font-size: 16px;
+                    "
+                  >
+                    Rating Pelanggan
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- ===================== PRODUCTS ===================== -->
+        <section id="view-products" class="view">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 lg:py-16">
+            <div class="text-center max-w-2xl mx-auto">
+              <h2
+                data-template-id="products-title"
+                class="canva-text"
+                style="
+                  color: rgb(94, 26, 63);
+                  font-weight: 700;
+                  font-style: normal;
+                  font-size: 24px;
+                "
+              >
+                Semua Produk
+              </h2>
+              <p
+                data-template-id="products-subtitle"
+                class="canva-text mt-3"
+                style="
+                  color: rgb(107, 74, 88);
+                  font-weight: 400;
+                  font-style: normal;
+                  font-size: 16px;
+                "
+              >
+                Pilih puding favoritmu dan tambahkan ke keranjang.
+              </p>
+            </div>
+            <div id="cat-bar" class="mt-8 flex flex-wrap justify-center gap-2">
+              <button
+                onclick="filterCat('all')"
+                data-cat="all"
+                data-template-id="cat-all"
+                class="canva-button cat-btn active px-4 py-2 rounded-full text-sm font-semibold bg-white border border-rose-200"
+                style="
+                  color: rgb(94, 26, 63);
+                  font-weight: 600;
+                  font-style: normal;
+                  font-size: 16px;
+                "
+              >
+                Semua
+              </button>
+              <button
+                onclick="filterCat('klasik')"
+                data-cat="klasik"
+                data-template-id="cat-klasik"
+                class="canva-button cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-white border border-rose-200"
+                style="
+                  color: rgb(94, 26, 63);
+                  font-weight: 600;
+                  font-style: normal;
+                  font-size: 16px;
+                "
+              >
+                Klasik
+              </button>
+              <button
+                onclick="filterCat('coklat')"
+                data-cat="coklat"
+                data-template-id="cat-coklat"
+                class="canva-button cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-white border border-rose-200"
+                style="
+                  color: rgb(94, 26, 63);
+                  font-weight: 600;
+                  font-style: normal;
+                  font-size: 16px;
+                "
+              >
+                Coklat
+              </button>
+              <button
+                onclick="filterCat('buah')"
+                data-cat="buah"
+                data-template-id="cat-buah"
+                class="canva-button cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-white border border-rose-200"
+                style="
+                  color: rgb(94, 26, 63);
+                  font-weight: 600;
+                  font-style: normal;
+                  font-size: 16px;
+                "
+              >
+                Buah
+              </button>
+              <button
+                onclick="filterCat('spesial')"
+                data-cat="spesial"
+                data-template-id="cat-spesial"
+                class="canva-button cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-white border border-rose-200"
+                style="
+                  color: rgb(94, 26, 63);
+                  font-weight: 600;
+                  font-style: normal;
+                  font-size: 16px;
+                "
+              >
+                Spesial
+              </button>
+            </div>
+            <div
+              id="product-grid"
+              class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
+              <!-- p1 -->
+              <article
+                data-product="p1"
+                data-price="25000"
+                data-category="klasik"
+                class="prod-card canva-card bg-white rounded-2xl overflow-hidden shadow-sm border border-rose-50 flex flex-col"
+              >
+                <button
+                  onclick="openDetail('p1')"
+                  class="block overflow-hidden h-52 w-full"
+                  aria-label="Lihat detail produk"
+                >
+                  <img
+                    data-template-id="p1-img"
+                    loading="lazy"
+                    class="canva-image w-full h-52 object-cover"
+                    src="https://images.pexels.com/photos/34474024/pexels-photo-34474024.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
+                    alt="Puding karamel flan lembut di piring putih"
+                  />
+                </button>
+                <div class="p-5 flex flex-col flex-1">
+                  <span
+                    data-template-id="p1-cat"
+                    class="canva-tag self-start px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wide"
+                    style="
+                      background: rgb(247, 217, 228);
+                      color: rgb(94, 26, 63);
+                      font-weight: 700;
+                      font-style: normal;
+                      font-size: 16px;
+                    "
+                    >Klasik</span
+                  >
+                  <h3
+                    data-template-id="p1-name"
+                    class="canva-text mt-2 font-bold text-lg"
+                    style="
+                      color: rgb(94, 26, 63);
+                      font-weight: 700;
+                      font-style: normal;
+                      font-size: 19px;
+                    "
+                  >
+                    Puding Karamel Klasik
+                  </h3>
+                  <p
+                    data-template-id="p1-desc"
+                    class="canva-text mt-1 text-sm flex-1"
+                    style="
+                      color: rgb(107, 74, 88);
+                      font-weight: 400;
+                      font-style: normal;
+                      font-size: 16px;
+                    "
+                  >
+                    Puding lembut dengan saus karamel legit khas rumahan.
+                  </p>
+                  <div class="mt-4 flex items-center justify-between gap-2">
+                    <span
+                      data-template-id="p1-price"
+                      class="canva-text font-bold text-lg"
+                      style="
+                        color: rgb(201, 73, 124);
+                        font-weight: 700;
+                        font-style: normal;
+                        font-size: 16px;
+                      "
+                      >Rp 25.000</span
+                    >
+                    <button
+                      onclick="addToCart('p1')"
+                      data-template-id="p1-add"
+                      class="canva-button px-4 py-2 rounded-full text-sm font-semibold text-white"
+                      style="
+                        background: rgb(94, 26, 63);
+                        color: rgb(255, 255, 255);
+                        font-weight: 600;
+                        font-style: normal;
+                        font-size: 16px;
+                      "
+                    >
+                      Tambah
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <!-- p2 -->
+              <article
+                data-product="p2"
+                data-price="30000"
+                data-category="coklat"
+                class="prod-card canva-card bg-white rounded-2xl overflow-hidden shadow-sm border border-rose-50 flex flex-col"
+              >
+                <button
+                  onclick="openDetail('p2')"
+                  class="block overflow-hidden h-52 w-full"
+                  aria-label="Lihat detail produk"
+                >
+                  <img
+                    data-template-id="p2-img"
+                    loading="lazy"
+                    class="canva-image w-full h-52 object-cover"
+                    src="https://images.pexels.com/photos/35846641/pexels-photo-35846641.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
+                    alt="Puding coklat dalam suasana hangat dengan bunga dan lilin"
+                  />
+                </button>
+                <div class="p-5 flex flex-col flex-1">
+                  <span
+                    data-template-id="p2-cat"
+                    class="canva-tag self-start px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wide"
+                    style="
+                      background: rgb(247, 217, 228);
+                      color: rgb(94, 26, 63);
+                      font-weight: 700;
+                      font-style: normal;
+                      font-size: 16px;
+                    "
+                    >Coklat</span
+                  >
+                  <h3
+                    data-template-id="p2-name"
+                    class="canva-text mt-2 font-bold text-lg"
+                    style="
+                      color: rgb(94, 26, 63);
+                      font-weight: 700;
+                      font-style: normal;
+                      font-size: 19px;
+                    "
+                  >
+                    Puding Coklat Lava
+                  </h3>
+                  <p
+                    data-template-id="p2-desc"
+                    class="canva-text mt-1 text-sm flex-1"
+                    style="
+                      color: rgb(107, 74, 88);
+                      font-weight: 400;
+                      font-style: normal;
+                      font-size: 16px;
+                    "
+                  >
+                    Sensasi coklat pekat dengan lelehan lava di tengahnya.
+                  </p>
+                  <div class="mt-4 flex items-center justify-between gap-2">
+                    <span
+                      data-template-id="p2-price"
+                      class="canva-text font-bold text-lg"
+                      style="
+                        color: rgb(201, 73, 124);
+                        font-weight: 700;
+                        font-style: normal;
+                        font-size: 16px;
+                      "
+                      >Rp 30.000</span
+                    >
+                    <button
+                      onclick="addToCart('p2')"
+                      data-template-id="p2-add"
+                      class="canva-button px-4 py-2 rounded-full text-sm font-semibold text-white"
+                      style="
+                        background: rgb(94, 26, 63);
+                        color: rgb(255, 255, 255);
+                        font-weight: 600;
+                        font-style: normal;
+                        font-size: 16px;
+                      "
+                    >
+                      Tambah
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <!-- p3 -->
+              <article
+                data-product="p3"
+                data-price="28000"
+                data-category="buah"
+                class="prod-card canva-card bg-white rounded-2xl overflow-hidden shadow-sm border border-rose-50 flex flex-col"
+              >
+                <button
+                  onclick="openDetail('p3')"
+                  class="block overflow-hidden h-52 w-full"
+                  aria-label="Lihat detail produk"
+                >
+                  <img
+                    data-template-id="p3-img"
+                    loading="lazy"
+                    class="canva-image w-full h-52 object-cover"
+                    src="https://images.pexels.com/photos/1132558/pexels-photo-1132558.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
+                    alt="Dessert stroberi berlapis krim dalam gelas"
+                  />
+                </button>
+                <div class="p-5 flex flex-col flex-1">
+                  <span
+                    data-template-id="p3-cat"
+                    class="canva-tag self-start px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wide"
+                    style="
+                      background: rgb(247, 217, 228);
+                      color: rgb(94, 26, 63);
+                      font-weight: 700;
+                      font-style: normal;
+                      font-size: 16px;
+                    "
+                    >Buah</span
+                  >
+                  <h3
+                    data-template-id="p3-name"
+                    class="canva-text mt-2 font-bold text-lg"
+                    style="
+                      color: rgb(94, 26, 63);
+                      font-weight: 700;
+                      font-style: normal;
+                      font-size: 19px;
+                    "
+                  >
+                    Puding Stroberi
+                  </h3>
+                  <p
+                    data-template-id="p3-desc"
+                    class="canva-text mt-1 text-sm flex-1"
+                    style="
+                      color: rgb(107, 74, 88);
+                      font-weight: 400;
+                      font-style: normal;
+                      font-size: 16px;
+                    "
+                  >
+                    Segar dan manis dengan potongan stroberi asli.
+                  </p>
+                  <div class="mt-4 flex items-center justify-between gap-2">
+                    <span
+                      data-template-id="p3-price"
+                      class="canva-text font-bold text-lg"
+                      style="
+                        color: rgb(201, 73, 124);
+                        font-weight: 700;
+                        font-style: normal;
+                        font-size: 16px;
+                      "
+                      >Rp 28.000</span
+                    >
+                    <button
+                      onclick="addToCart('p3')"
+                      data-template-id="p3-add"
+                      class="canva-button px-4 py-2 rounded-full text-sm font-semibold text-white"
+                      style="
+                        background: rgb(94, 26, 63);
+                        color: rgb(255, 255, 255);
+                        font-weight: 600;
+                        font-style: normal;
+                        font-size: 16px;
+                      "
+                    >
+                      Tambah
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <!-- p4 -->
+              <article
+                data-product="p4"
+                data-price="28000"
+                data-category="buah"
+                class="prod-card canva-card bg-white rounded-2xl overflow-hidden shadow-sm border border-rose-50 flex flex-col"
+              >
+                <button
+                  onclick="openDetail('p4')"
+                  class="block overflow-hidden h-52 w-full"
+                  aria-label="Lihat detail produk"
+                >
+                  <img
+                    data-template-id="p4-img"
+                    loading="lazy"
+                    class="canva-image w-full h-52 object-cover"
+                    src="https://images.pexels.com/photos/5150211/pexels-photo-5150211.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
+                    alt="Puding mangga dengan krim dalam gelas"
+                  />
+                </button>
+                <div class="p-5 flex flex-col flex-1">
+                  <span
+                    data-template-id="p4-cat"
+                    class="canva-tag self-start px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wide"
+                    style="
+                      background: rgb(247, 217, 228);
+                      color: rgb(94, 26, 63);
+                      font-weight: 700;
+                      font-style: normal;
+                      font-size: 16px;
+                    "
+                    >Buah</span
+                  >
+                  <h3
+                    data-template-id="p4-name"
+                    class="canva-text mt-2 font-bold text-lg"
+                    style="
+                      color: rgb(94, 26, 63);
+                      font-weight: 700;
+                      font-style: normal;
+                      font-size: 19px;
+                    "
+                  >
+                    Puding Mangga
+                  </h3>
+                  <p
+                    data-template-id="p4-desc"
+                    class="canva-text mt-1 text-sm flex-1"
+                    style="
+                      color: rgb(107, 74, 88);
+                      font-weight: 400;
+                      font-style: normal;
+                      font-size: 16px;
+                    "
+                  >
+                    Perpaduan mangga tropis yang lembut dan menyegarkan.
+                  </p>
+                  <div class="mt-4 flex items-center justify-between gap-2">
+                    <span
+                      data-template-id="p4-price"
+                      class="canva-text font-bold text-lg"
+                      style="
+                        color: rgb(201, 73, 124);
+                        font-weight: 700;
+                        font-style: normal;
+                        font-size: 16px;
+                      "
+                      >Rp 28.000</span
+                    >
+                    <button
+                      onclick="addToCart('p4')"
+                      data-template-id="p4-add"
+                      class="canva-button px-4 py-2 rounded-full text-sm font-semibold text-white"
+                      style="
+                        background: rgb(94, 26, 63);
+                        color: rgb(255, 255, 255);
+                        font-weight: 600;
+                        font-style: normal;
+                        font-size: 16px;
+                      "
+                    >
+                      Tambah
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <!-- p5 -->
+              <article
+                data-product="p5"
+                data-price="35000"
+                data-category="spesial"
+                class="prod-card canva-card bg-white rounded-2xl overflow-hidden shadow-sm border border-rose-50 flex flex-col"
+              >
+                <button
+                  onclick="openDetail('p5')"
+                  class="block overflow-hidden h-52 w-full"
+                  aria-label="Lihat detail produk"
+                >
+                  <img
+                    data-template-id="p5-img"
+                    loading="lazy"
+                    class="canva-image w-full h-52 object-cover"
+                    src="https://images.pexels.com/photos/29569166/pexels-photo-29569166.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
+                    alt="Dessert matcha lembut dalam jar dengan taburan pistachio"
+                  />
+                </button>
+                <div class="p-5 flex flex-col flex-1">
+                  <span
+                    data-template-id="p5-cat"
+                    class="canva-tag self-start px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wide"
+                    style="
+                      background: rgb(247, 217, 228);
+                      color: rgb(94, 26, 63);
+                      font-weight: 700;
+                      font-style: normal;
+                      font-size: 16px;
+                    "
+                    >Spesial</span
+                  >
+                  <h3
+                    data-template-id="p5-name"
+                    class="canva-text mt-2 font-bold text-lg"
+                    style="
+                      color: rgb(94, 26, 63);
+                      font-weight: 700;
+                      font-style: normal;
+                      font-size: 19px;
+                    "
+                  >
+                    Puding Matcha
+                  </h3>
+                  <p
+                    data-template-id="p5-desc"
+                    class="canva-text mt-1 text-sm flex-1"
+                    style="
+                      color: rgb(107, 74, 88);
+                      font-weight: 400;
+                      font-style: normal;
+                      font-size: 16px;
+                    "
+                  >
+                    Matcha premium dengan rasa lembut dan sedikit pahit khas.
+                  </p>
+                  <div class="mt-4 flex items-center justify-between gap-2">
+                    <span
+                      data-template-id="p5-price"
+                      class="canva-text font-bold text-lg"
+                      style="
+                        color: rgb(201, 73, 124);
+                        font-weight: 700;
+                        font-style: normal;
+                        font-size: 16px;
+                      "
+                      >Rp 35.000</span
+                    >
+                    <button
+                      onclick="addToCart('p5')"
+                      data-template-id="p5-add"
+                      class="canva-button px-4 py-2 rounded-full text-sm font-semibold text-white"
+                      style="
+                        background: rgb(94, 26, 63);
+                        color: rgb(255, 255, 255);
+                        font-weight: 600;
+                        font-style: normal;
+                        font-size: 16px;
+                      "
+                    >
+                      Tambah
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <!-- p6 -->
+              <article
+                data-product="p6"
+                data-price="32000"
+                data-category="spesial"
+                class="prod-card canva-card bg-white rounded-2xl overflow-hidden shadow-sm border border-rose-50 flex flex-col"
+              >
+                <button
+                  onclick="openDetail('p6')"
+                  class="block overflow-hidden h-52 w-full"
+                  aria-label="Lihat detail produk"
+                >
+                  <img
+                    data-template-id="p6-img"
+                    loading="lazy"
+                    class="canva-image w-full h-52 object-cover"
+                    src="https://images.pexels.com/photos/3301907/pexels-photo-3301907.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
+                    alt="Panna cotta dengan buah beri segar dan daun mint"
+                  />
+                </button>
+                <div class="p-5 flex flex-col flex-1">
+                  <span
+                    data-template-id="p6-cat"
+                    class="canva-tag self-start px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wide"
+                    style="
+                      background: rgb(247, 217, 228);
+                      color: rgb(94, 26, 63);
+                      font-weight: 700;
+                      font-style: normal;
+                      font-size: 16px;
+                    "
+                    >Spesial</span
+                  >
+                  <h3
+                    data-template-id="p6-name"
+                    class="canva-text mt-2 font-bold text-lg"
+                    style="
+                      color: rgb(94, 26, 63);
+                      font-weight: 700;
+                      font-style: normal;
+                      font-size: 19px;
+                    "
+                  >
+                    Panna Cotta Vanila
+                  </h3>
+                  <p
+                    data-template-id="p6-desc"
+                    class="canva-text mt-1 text-sm flex-1"
+                    style="
+                      color: rgb(107, 74, 88);
+                      font-weight: 400;
+                      font-style: normal;
+                      font-size: 16px;
+                    "
+                  >
+                    Panna cotta creamy dengan topping buah beri segar.
+                  </p>
+                  <div class="mt-4 flex items-center justify-between gap-2">
+                    <span
+                      data-template-id="p6-price"
+                      class="canva-text font-bold text-lg"
+                      style="
+                        color: rgb(201, 73, 124);
+                        font-weight: 700;
+                        font-style: normal;
+                        font-size: 16px;
+                      "
+                      >Rp 32.000</span
+                    >
+                    <button
+                      onclick="addToCart('p6')"
+                      data-template-id="p6-add"
+                      class="canva-button px-4 py-2 rounded-full text-sm font-semibold text-white"
+                      style="
+                        background: rgb(94, 26, 63);
+                        color: rgb(255, 255, 255);
+                        font-weight: 600;
+                        font-style: normal;
+                        font-size: 16px;
+                      "
+                    >
+                      Tambah
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <p
+              id="no-products"
+              class="hidden text-center py-10"
+              style="color: #6b4a58"
+            >
+              Tidak ada produk pada kategori ini.
+            </p>
+          </div>
+        </section>
+        <!-- ===================== CART ===================== -->
+        <section id="view-cart" class="view">
+          <div class="max-w-4xl mx-auto px-4 sm:px-6 py-14 lg:py-16">
+            <h2
+              data-template-id="cart-title"
+              class="canva-text text-center"
+              style="
+                color: rgb(94, 26, 63);
+                font-weight: 700;
+                font-style: normal;
+                font-size: 24px;
+              "
+            >
+              Keranjang Belanja
+            </h2>
+            <div id="cart-empty" class="text-center py-16">
+              <span
+                class="inline-flex w-16 h-16 items-center justify-center rounded-full mb-4"
+                style="background: var(--rose-soft); color: var(--plum)"
+                ><i data-lucide="shopping-bag" class="w-8 h-8"></i
+              ></span>
+              <p
+                data-template-id="cart-empty-text"
+                class="canva-text"
+                style="
+                  color: rgb(107, 74, 88);
+                  font-weight: 400;
+                  font-style: normal;
+                  font-size: 16px;
+                "
+              >
+                Keranjang Anda masih kosong.
+              </p>
+              <button
+                onclick="showView('products')"
+                data-template-id="cart-empty-btn"
+                class="canva-button mt-5 px-6 py-3 rounded-full font-semibold text-white"
+                style="
+                  background: rgb(94, 26, 63);
+                  color: rgb(255, 255, 255);
+                  font-weight: 600;
+                  font-style: normal;
+                  font-size: 16px;
+                "
+              >
+                Mulai Belanja
+              </button>
+            </div>
+            <div id="cart-content" class="hidden mt-8">
+              <div id="cart-list" class="space-y-4"></div>
+              <div
+                class="mt-6 bg-white rounded-2xl p-6 shadow-sm border border-rose-50"
+              >
+                <div class="flex items-center justify-between">
+                  <span
+                    data-template-id="cart-subtotal-label"
+                    class="canva-text font-semibold"
+                    style="
+                      color: rgb(94, 26, 63);
+                      font-weight: 600;
+                      font-style: normal;
+                      font-size: 16px;
+                    "
+                    >Subtotal</span
+                  >
+                  <span
+                    id="cart-subtotal"
+                    class="font-display font-bold text-2xl"
+                    style="color: var(--rose)"
+                    >Rp 0</span
+                  >
+                </div>
+                <div class="mt-5 flex flex-col sm:flex-row gap-3">
+                  <button
+                    onclick="showView('products')"
+                    data-template-id="cart-continue-btn"
+                    class="canva-button flex-1 px-6 py-3 rounded-full font-semibold border-2"
+                    style="
+                      border-color: var(--plum);
+                      color: rgb(94, 26, 63);
+                      font-weight: 600;
+                      font-style: normal;
+                      font-size: 16px;
+                    "
+                  >
+                    Lanjut Belanja
+                  </button>
+                  <button
+                    onclick="showView('checkout')"
+                    data-template-id="cart-checkout-btn"
+                    class="canva-button flex-1 px-6 py-3 rounded-full font-semibold text-white"
+                    style="
+                      background: rgb(94, 26, 63);
+                      color: rgb(255, 255, 255);
+                      font-weight: 600;
+                      font-style: normal;
+                      font-size: 16px;
+                    "
+                  >
+                    Checkout
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- ===================== CHECKOUT ===================== -->
+        <section id="view-checkout" class="view">
+          <div class="max-w-4xl mx-auto px-4 sm:px-6 py-14 lg:py-16">
+            <h2
+              data-template-id="checkout-title"
+              class="canva-text text-center"
+              style="
+                color: rgb(94, 26, 63);
+                font-weight: 700;
+                font-style: normal;
+                font-size: 24px;
+              "
+            >
+              Checkout
+            </h2>
+            <p
+              data-template-id="checkout-note"
+              class="canva-text text-center text-sm mt-2"
+              style="
+                color: rgb(160, 106, 128);
+                font-weight: 400;
+                font-style: normal;
+                font-size: 16px;
+              "
+            >
+              Halaman ini adalah demo — belum memproses pembayaran nyata.
+            </p>
+            <div id="checkout-body" class="mt-8 grid lg:grid-cols-5 gap-6">
+              <form
+                id="checkout-form"
+                class="lg:col-span-3 bg-white rounded-2xl p-6 shadow-sm border border-rose-50 space-y-4"
+              >
+                <div>
+                  <label
+                    for="co-name"
+                    data-template-id="co-name-label"
+                    class="canva-text block text-sm font-semibold mb-1"
+                    style="
+                      color: rgb(94, 26, 63);
+                      font-weight: 600;
+                      font-style: normal;
+                      font-size: 16px;
+                    "
+                    >Nama Lengkap</label
+                  >
+                  <input
+                    id="co-name"
+                    type="text"
+                    required=""
+                    class="w-full px-4 py-2.5 rounded-lg border border-rose-200 focus:outline-none focus:ring-2 focus:ring-rose-300"
+                  />
+                </div>
+                <div>
+                  <label
+                    for="co-phone"
+                    data-template-id="co-phone-label"
+                    class="canva-text block text-sm font-semibold mb-1"
+                    style="
+                      color: rgb(94, 26, 63);
+                      font-weight: 600;
+                      font-style: normal;
+                      font-size: 16px;
+                    "
+                    >Nomor WhatsApp</label
+                  >
+                  <input
+                    id="co-phone"
+                    type="tel"
+                    required=""
+                    class="w-full px-4 py-2.5 rounded-lg border border-rose-200 focus:outline-none focus:ring-2 focus:ring-rose-300"
+                  />
+                </div>
+                <div>
+                  <label
+                    for="co-address"
+                    data-template-id="co-address-label"
+                    class="canva-text block text-sm font-semibold mb-1"
+                    style="
+                      color: rgb(94, 26, 63);
+                      font-weight: 600;
+                      font-style: normal;
+                      font-size: 16px;
+                    "
+                    >Alamat Pengiriman</label
+                  >
+                  <textarea
+                    id="co-address"
+                    rows="3"
+                    required=""
+                    class="w-full px-4 py-2.5 rounded-lg border border-rose-200 focus:outline-none focus:ring-2 focus:ring-rose-300"
+                  ></textarea>
+                </div>
+                <div>
+                  <label
+                    for="co-note"
+                    data-template-id="co-note-label"
+                    class="canva-text block text-sm font-semibold mb-1"
+                    style="
+                      color: rgb(94, 26, 63);
+                      font-weight: 600;
+                      font-style: normal;
+                      font-size: 16px;
+                    "
+                    >Catatan (opsional)</label
+                  >
+                  <input
+                    id="co-note"
+                    type="text"
+                    class="w-full px-4 py-2.5 rounded-lg border border-rose-200 focus:outline-none focus:ring-2 focus:ring-rose-300"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  data-template-id="co-submit-btn"
+                  class="canva-button w-full px-6 py-3 rounded-full font-bold text-white"
+                  style="
+                    background: rgb(94, 26, 63);
+                    color: rgb(255, 255, 255);
+                    font-weight: 700;
+                    font-style: normal;
+                    font-size: 16px;
+                  "
+                >
+                  Buat Pesanan
+                </button>
+              </form>
+              <aside
+                class="lg:col-span-2 bg-white rounded-2xl p-6 shadow-sm border border-rose-50 h-fit"
+              >
+                <h3
+                  data-template-id="co-summary-title"
+                  class="canva-text font-bold"
+                  style="
+                    color: rgb(94, 26, 63);
+                    font-weight: 700;
+                    font-style: normal;
+                    font-size: 19px;
+                  "
+                >
+                  Ringkasan Pesanan
+                </h3>
+                <div id="co-summary-list" class="mt-4 space-y-2 text-sm"></div>
+                <div
+                  class="mt-4 pt-4 border-t border-rose-100 flex items-center justify-between"
+                >
+                  <span
+                    data-template-id="co-total-label"
+                    class="canva-text font-semibold"
+                    style="
+                      color: rgb(94, 26, 63);
+                      font-weight: 600;
+                      font-style: normal;
+                      font-size: 16px;
+                    "
+                    >Total</span
+                  >
+                  <span
+                    id="co-total"
+                    class="font-display font-bold text-xl"
+                    style="color: var(--rose)"
+                    >Rp 0</span
+                  >
+                </div>
+              </aside>
+            </div>
+            <div
+              id="checkout-success"
+              class="hidden mt-8 bg-white rounded-2xl p-10 shadow-sm border border-rose-50 text-center"
+            >
+              <span
+                class="inline-flex w-16 h-16 items-center justify-center rounded-full mb-4"
+                style="background: #e7f6ec; color: #1e9e5a"
+                ><i data-lucide="check" class="w-8 h-8"></i
+              ></span>
+              <h3
+                data-template-id="co-success-title"
+                class="canva-text"
+                style="
+                  color: rgb(94, 26, 63);
+                  font-weight: 700;
+                  font-style: normal;
+                  font-size: 19px;
+                "
+              >
+                Pesanan Berhasil Dibuat!
+              </h3>
+              <p
+                data-template-id="co-success-text"
+                class="canva-text mt-2"
+                style="
+                  color: rgb(107, 74, 88);
+                  font-weight: 400;
+                  font-style: normal;
+                  font-size: 16px;
+                "
+              >
+                Simpan nomor pesanan berikut untuk melacak status pengiriman
+                Anda.
+              </p>
+              <div
+                class="mt-4 inline-block px-5 py-2 rounded-full font-mono font-bold"
+                style="background: var(--rose-soft); color: var(--plum)"
+              >
+                <span id="order-number"></span>
+              </div>
+              <div class="mt-6">
+                <button
+                  onclick="showView('home')"
+                  data-template-id="co-success-btn"
+                  class="canva-button px-6 py-3 rounded-full font-semibold text-white"
+                  style="
+                    background: rgb(94, 26, 63);
+                    color: rgb(255, 255, 255);
+                    font-weight: 600;
+                    font-style: normal;
+                    font-size: 16px;
+                  "
+                >
+                  Kembali ke Home
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- ===================== TRACKING ===================== -->
+        <section id="view-tracking" class="view">
+          <div class="max-w-3xl mx-auto px-4 sm:px-6 py-14 lg:py-16">
+            <h2
+              data-template-id="track-title"
+              class="canva-text text-center"
+              style="
+                color: rgb(94, 26, 63);
+                font-weight: 700;
+                font-style: normal;
+                font-size: 24px;
+              "
+            >
+              Tracking Pesanan
+            </h2>
+            <p
+              data-template-id="track-subtitle"
+              class="canva-text text-center mt-2"
+              style="
+                color: rgb(107, 74, 88);
+                font-weight: 400;
+                font-style: normal;
+                font-size: 16px;
+              "
+            >
+              Masukkan nomor pesanan Anda untuk melihat status terkini.
+            </p>
+            <form id="track-form" class="mt-8 flex flex-col sm:flex-row gap-3">
+              <div class="flex-1">
+                <label
+                  for="track-input"
+                  data-template-id="track-input-label"
+                  class="canva-text block text-sm font-semibold mb-1"
+                  style="
+                    color: rgb(94, 26, 63);
+                    font-weight: 600;
+                    font-style: normal;
+                    font-size: 16px;
+                  "
+                  >Nomor Pesanan</label
+                >
+                <input
+                  id="track-input"
+                  type="text"
+                  class="w-full px-4 py-3 rounded-full border border-rose-200 focus:outline-none focus:ring-2 focus:ring-rose-300"
+                />
+              </div>
+              <button
+                type="submit"
+                data-template-id="track-btn"
+                class="canva-button self-end px-8 py-3 rounded-full font-semibold text-white"
+                style="
+                  background: rgb(94, 26, 63);
+                  color: rgb(255, 255, 255);
+                  font-weight: 600;
+                  font-style: normal;
+                  font-size: 16px;
+                "
+              >
+                Lacak
+              </button>
+            </form>
+            <p
+              id="track-hint"
+              class="hidden mt-3 text-sm"
+              style="color: #c0392b"
+            ></p>
+            <div
+              id="track-result"
+              class="hidden mt-10 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-rose-50"
+            >
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <span
+                  data-template-id="track-order-label"
+                  class="canva-text text-sm font-semibold"
+                  style="
+                    color: rgb(107, 74, 88);
+                    font-weight: 600;
+                    font-style: normal;
+                    font-size: 16px;
+                  "
+                  >Nomor Pesanan:</span
+                >
+                <span
+                  id="track-order-id"
+                  class="font-mono font-bold"
+                  style="color: var(--plum)"
+                ></span>
+              </div>
+              <div class="mt-8 space-y-0">
+                <div class="step done flex gap-4 pb-8 relative">
+                  <div
+                    class="step-line absolute left-[15px] top-8 bottom-0 w-0.5 bg-rose-100"
+                  ></div>
+                  <span
+                    class="step-dot z-10 shrink-0 w-8 h-8 rounded-full border-2 border-rose-200 bg-white flex items-center justify-center text-xs"
+                    ><i data-lucide="check" class="w-4 h-4"></i
+                  ></span>
+                  <div>
+                    <h4
+                      data-template-id="track-step-1-label"
+                      class="canva-text font-semibold"
+                      style="
+                        color: rgb(94, 26, 63);
+                        font-weight: 600;
+                        font-style: normal;
+                        font-size: 16px;
+                      "
+                    >
+                      Pesanan Diterima
+                    </h4>
+                    <p
+                      data-template-id="track-step-1-desc"
+                      class="canva-text text-sm"
+                      style="
+                        color: rgb(107, 74, 88);
+                        font-weight: 400;
+                        font-style: normal;
+                        font-size: 16px;
+                      "
+                    >
+                      Pesanan Anda telah kami terima dan dikonfirmasi.
+                    </p>
+                  </div>
+                </div>
+                <div class="step done flex gap-4 pb-8 relative">
+                  <div
+                    class="step-line absolute left-[15px] top-8 bottom-0 w-0.5 bg-rose-100"
+                  ></div>
+                  <span
+                    class="step-dot z-10 shrink-0 w-8 h-8 rounded-full border-2 border-rose-200 bg-white flex items-center justify-center text-xs"
+                    ><i data-lucide="chef-hat" class="w-4 h-4"></i
+                  ></span>
+                  <div>
+                    <h4
+                      data-template-id="track-step-2-label"
+                      class="canva-text font-semibold"
+                      style="
+                        color: rgb(94, 26, 63);
+                        font-weight: 600;
+                        font-style: normal;
+                        font-size: 16px;
+                      "
+                    >
+                      Sedang Diproses
+                    </h4>
+                    <p
+                      data-template-id="track-step-2-desc"
+                      class="canva-text text-sm"
+                      style="
+                        color: rgb(107, 74, 88);
+                        font-weight: 400;
+                        font-style: normal;
+                        font-size: 16px;
+                      "
+                    >
+                      Puding sedang dibuat fresh oleh dapur kami.
+                    </p>
+                  </div>
+                </div>
+                <div class="step flex gap-4 pb-8 relative">
+                  <div
+                    class="step-line absolute left-[15px] top-8 bottom-0 w-0.5 bg-rose-100"
+                  ></div>
+                  <span
+                    class="step-dot z-10 shrink-0 w-8 h-8 rounded-full border-2 border-rose-200 bg-white flex items-center justify-center text-xs"
+                    ><i data-lucide="truck" class="w-4 h-4"></i
+                  ></span>
+                  <div>
+                    <h4
+                      data-template-id="track-step-3-label"
+                      class="canva-text font-semibold"
+                      style="
+                        color: rgb(94, 26, 63);
+                        font-weight: 600;
+                        font-style: normal;
+                        font-size: 16px;
+                      "
+                    >
+                      Dalam Pengiriman
+                    </h4>
+                    <p
+                      data-template-id="track-step-3-desc"
+                      class="canva-text text-sm"
+                      style="
+                        color: rgb(107, 74, 88);
+                        font-weight: 400;
+                        font-style: normal;
+                        font-size: 16px;
+                      "
+                    >
+                      Kurir sedang menuju alamat tujuan Anda.
+                    </p>
+                  </div>
+                </div>
+                <div class="step flex gap-4 relative">
+                  <span
+                    class="step-dot z-10 shrink-0 w-8 h-8 rounded-full border-2 border-rose-200 bg-white flex items-center justify-center text-xs"
+                    ><i data-lucide="home" class="w-4 h-4"></i
+                  ></span>
+                  <div>
+                    <h4
+                      data-template-id="track-step-4-label"
+                      class="canva-text font-semibold"
+                      style="
+                        color: rgb(94, 26, 63);
+                        font-weight: 600;
+                        font-style: normal;
+                        font-size: 16px;
+                      "
+                    >
+                      Selesai
+                    </h4>
+                    <p
+                      data-template-id="track-step-4-desc"
+                      class="canva-text text-sm"
+                      style="
+                        color: rgb(107, 74, 88);
+                        font-weight: 400;
+                        font-style: normal;
+                        font-size: 16px;
+                      "
+                    >
+                      Pesanan telah sampai. Selamat menikmati!
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- ===================== CONTACT ===================== -->
+        <section id="view-contact" class="view">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 lg:py-16">
+            <div class="text-center max-w-2xl mx-auto">
+              <h2
+                data-template-id="contact-title"
+                class="canva-text"
+                style="
+                  color: rgb(94, 26, 63);
+                  font-weight: 700;
+                  font-style: normal;
+                  font-size: 24px;
+                "
+              >
+                Hubungi Kami
+              </h2>
+              <p
+                data-template-id="contact-subtitle"
+                class="canva-text mt-2"
+                style="
+                  color: rgb(107, 74, 88);
+                  font-weight: 400;
+                  font-style: normal;
+                  font-size: 16px;
+                "
+              >
+                Ada pertanyaan atau pesanan khusus? Kirim pesan kepada kami.
+              </p>
+            </div>
+            <div class="mt-10 grid lg:grid-cols-2 gap-8">
+              <form
+                id="contact-form"
+                class="bg-white rounded-2xl p-6 shadow-sm border border-rose-50 space-y-4"
+              >
+                <div>
+                  <label
+                    for="ct-name"
+                    data-template-id="ct-name-label"
+                    class="canva-text block text-sm font-semibold mb-1"
+                    style="
+                      color: rgb(94, 26, 63);
+                      font-weight: 600;
+                      font-style: normal;
+                      font-size: 16px;
+                    "
+                    >Nama</label
+                  >
+                  <input
+                    id="ct-name"
+                    type="text"
+                    required=""
+                    class="w-full px-4 py-2.5 rounded-lg border border-rose-200 focus:outline-none focus:ring-2 focus:ring-rose-300"
+                  />
+                </div>
+                <div>
+                  <label
+                    for="ct-email"
+                    data-template-id="ct-email-label"
+                    class="canva-text block text-sm font-semibold mb-1"
+                    style="
+                      color: rgb(94, 26, 63);
+                      font-weight: 600;
+                      font-style: normal;
+                      font-size: 16px;
+                    "
+                    >Email</label
+                  >
+                  <input
+                    id="ct-email"
+                    type="email"
+                    required=""
+                    class="w-full px-4 py-2.5 rounded-lg border border-rose-200 focus:outline-none focus:ring-2 focus:ring-rose-300"
+                  />
+                </div>
+                <div>
+                  <label
+                    for="ct-message"
+                    data-template-id="ct-message-label"
+                    class="canva-text block text-sm font-semibold mb-1"
+                    style="
+                      color: rgb(94, 26, 63);
+                      font-weight: 600;
+                      font-style: normal;
+                      font-size: 16px;
+                    "
+                    >Pesan</label
+                  >
+                  <textarea
+                    id="ct-message"
+                    rows="4"
+                    required=""
+                    class="w-full px-4 py-2.5 rounded-lg border border-rose-200 focus:outline-none focus:ring-2 focus:ring-rose-300"
+                  ></textarea>
+                </div>
+                <button
+                  type="submit"
+                  data-template-id="ct-submit-btn"
+                  class="canva-button w-full px-6 py-3 rounded-full font-bold text-white"
+                  style="
+                    background: rgb(94, 26, 63);
+                    color: rgb(255, 255, 255);
+                    font-weight: 700;
+                    font-style: normal;
+                    font-size: 16px;
+                  "
+                >
+                  Kirim Pesan
+                </button>
+                <p
+                  id="ct-success"
+                  class="hidden text-sm font-semibold"
+                  style="color: #1e9e5a"
+                ></p>
+              </form>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div
+                  class="canva-card bg-white rounded-2xl p-5 shadow-sm border border-rose-50"
+                >
+                  <span
+                    class="inline-flex w-10 h-10 items-center justify-center rounded-lg mb-3"
+                    style="background: var(--rose-soft); color: var(--plum)"
+                    ><i data-lucide="map-pin" class="w-5 h-5"></i
+                  ></span>
+                  <h3
+                    data-template-id="info-address-title"
+                    class="canva-text font-bold"
+                    style="
+                      color: rgb(94, 26, 63);
+                      font-weight: 700;
+                      font-style: normal;
+                      font-size: 19px;
+                    "
+                  >
+                    Alamat
+                  </h3>
+                  <p
+                    data-template-id="info-address-text"
+                    class="canva-text text-sm mt-1"
+                    style="
+                      color: rgb(107, 74, 88);
+                      font-weight: 400;
+                      font-style: normal;
+                      font-size: 16px;
+                    "
+                  >
+                    Jl. Melati No. 12, Jakarta Selatan
+                  </p>
+                </div>
+                <div
+                  class="canva-card bg-white rounded-2xl p-5 shadow-sm border border-rose-50"
+                >
+                  <span
+                    class="inline-flex w-10 h-10 items-center justify-center rounded-lg mb-3"
+                    style="background: var(--rose-soft); color: var(--plum)"
+                    ><i data-lucide="phone" class="w-5 h-5"></i
+                  ></span>
+                  <h3
+                    data-template-id="info-phone-title"
+                    class="canva-text font-bold"
+                    style="
+                      color: rgb(94, 26, 63);
+                      font-weight: 700;
+                      font-style: normal;
+                      font-size: 19px;
+                    "
+                  >
+                    Telepon / WA
+                  </h3>
+                  <p
+                    data-template-id="info-phone-text"
+                    class="canva-text text-sm mt-1"
+                    style="
+                      color: rgb(107, 74, 88);
+                      font-weight: 400;
+                      font-style: normal;
+                      font-size: 16px;
+                    "
+                  >
+                    0812-3456-7890
+                  </p>
+                </div>
+                <div
+                  class="canva-card bg-white rounded-2xl p-5 shadow-sm border border-rose-50"
+                >
+                  <span
+                    class="inline-flex w-10 h-10 items-center justify-center rounded-lg mb-3"
+                    style="background: var(--rose-soft); color: var(--plum)"
+                    ><i data-lucide="mail" class="w-5 h-5"></i
+                  ></span>
+                  <h3
+                    data-template-id="info-email-title"
+                    class="canva-text font-bold"
+                    style="
+                      color: rgb(94, 26, 63);
+                      font-weight: 700;
+                      font-style: normal;
+                      font-size: 19px;
+                    "
+                  >
+                    Email
+                  </h3>
+                  <p
+                    data-template-id="info-email-text"
+                    class="canva-text text-sm mt-1"
+                    style="
+                      color: rgb(107, 74, 88);
+                      font-weight: 400;
+                      font-style: normal;
+                      font-size: 16px;
+                    "
+                  >
+                    halo@ratupuding.id
+                  </p>
+                </div>
+                <div
+                  class="canva-card bg-white rounded-2xl p-5 shadow-sm border border-rose-50"
+                >
+                  <span
+                    class="inline-flex w-10 h-10 items-center justify-center rounded-lg mb-3"
+                    style="background: var(--rose-soft); color: var(--plum)"
+                    ><i data-lucide="clock" class="w-5 h-5"></i
+                  ></span>
+                  <h3
+                    data-template-id="info-hours-title"
+                    class="canva-text font-bold"
+                    style="
+                      color: rgb(94, 26, 63);
+                      font-weight: 700;
+                      font-style: normal;
+                      font-size: 19px;
+                    "
+                  >
+                    Jam Buka
+                  </h3>
+                  <p
+                    data-template-id="info-hours-text"
+                    class="canva-text text-sm mt-1"
+                    style="
+                      color: rgb(107, 74, 88);
+                      font-weight: 400;
+                      font-style: normal;
+                      font-size: 16px;
+                    "
+                  >
+                    Setiap hari, 08.00 - 20.00 WIB
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- ===================== TESTIMONI ===================== -->
+        <section id="view-testimoni" class="view">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 lg:py-16">
+            <div class="text-center max-w-2xl mx-auto">
+              <h2
+                data-template-id="testi-title"
+                class="canva-text"
+                style="
+                  color: rgb(94, 26, 63);
+                  font-weight: 700;
+                  font-style: normal;
+                  font-size: 24px;
+                "
+              >
+                Apa Kata Mereka
+              </h2>
+              <p
+                data-template-id="testi-subtitle"
+                class="canva-text mt-2"
+                style="
+                  color: rgb(107, 74, 88);
+                  font-weight: 400;
+                  font-style: normal;
+                  font-size: 16px;
+                "
+              >
+                Kepuasan pelanggan adalah kebanggaan kami.
+              </p>
+            </div>
+            <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <figure
+                class="canva-card bg-white rounded-2xl p-6 shadow-sm border border-rose-50"
+              >
+                <div class="flex text-amber-400 mb-3">
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i
+                  ><i data-lucide="star" class="w-4 h-4 fill-current"></i
+                  ><i data-lucide="star" class="w-4 h-4 fill-current"></i
+                  ><i data-lucide="star" class="w-4 h-4 fill-current"></i
+                  ><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                </div>
+                <blockquote
+                  data-template-id="t1-quote"
+                  class="canva-text italic"
+                  style="
+                    color: rgb(92, 64, 72);
+                    font-weight: 400;
+                    font-style: italic;
+                    font-size: 16px;
+                  "
+                >
+                  "Pudingnya lembut banget dan rasanya pas! Jadi langganan buat
+                  acara keluarga."
+                </blockquote>
+                <figcaption class="mt-5 flex items-center gap-3">
+                  <img
+                    data-template-id="t1-img"
+                    loading="lazy"
+                    class="canva-image w-12 h-12 rounded-full object-cover"
+                    src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400"
+                    alt="Potret wanita ceria tersenyum"
+                  />
+                  <div>
+                    <div
+                      data-template-id="t1-name"
+                      class="canva-text font-bold"
+                      style="
+                        color: rgb(94, 26, 63);
+                        font-weight: 700;
+                        font-style: normal;
+                        font-size: 16px;
+                      "
+                    >
+                      Dewi Anggraini
+                    </div>
+                    <div
+                      data-template-id="t1-role"
+                      class="canva-text text-xs"
+                      style="
+                        color: rgb(107, 74, 88);
+                        font-weight: 400;
+                        font-style: normal;
+                        font-size: 16px;
+                      "
+                    >
+                      Ibu Rumah Tangga
+                    </div>
+                  </div>
+                </figcaption>
+              </figure>
+              <figure
+                class="canva-card bg-white rounded-2xl p-6 shadow-sm border border-rose-50"
+              >
+                <div class="flex text-amber-400 mb-3">
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i
+                  ><i data-lucide="star" class="w-4 h-4 fill-current"></i
+                  ><i data-lucide="star" class="w-4 h-4 fill-current"></i
+                  ><i data-lucide="star" class="w-4 h-4 fill-current"></i
+                  ><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                </div>
+                <blockquote
+                  data-template-id="t2-quote"
+                  class="canva-text italic"
+                  style="
+                    color: rgb(92, 64, 72);
+                    font-weight: 400;
+                    font-style: italic;
+                    font-size: 16px;
+                  "
+                >
+                  "Pengiriman cepat, packing rapi, dan varian matcha-nya juara.
+                  Recommended!"
+                </blockquote>
+                <figcaption class="mt-5 flex items-center gap-3">
+                  <img
+                    data-template-id="t2-img"
+                    loading="lazy"
+                    class="canva-image w-12 h-12 rounded-full object-cover"
+                    src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400"
+                    alt="Potret pria tersenyum"
+                  />
+                  <div>
+                    <div
+                      data-template-id="t2-name"
+                      class="canva-text font-bold"
+                      style="
+                        color: rgb(94, 26, 63);
+                        font-weight: 700;
+                        font-style: normal;
+                        font-size: 16px;
+                      "
+                    >
+                      Rizky Pratama
+                    </div>
+                    <div
+                      data-template-id="t2-role"
+                      class="canva-text text-xs"
+                      style="
+                        color: rgb(107, 74, 88);
+                        font-weight: 400;
+                        font-style: normal;
+                        font-size: 16px;
+                      "
+                    >
+                      Karyawan Swasta
+                    </div>
+                  </div>
+                </figcaption>
+              </figure>
+              <figure
+                class="canva-card bg-white rounded-2xl p-6 shadow-sm border border-rose-50"
+              >
+                <div class="flex text-amber-400 mb-3">
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i
+                  ><i data-lucide="star" class="w-4 h-4 fill-current"></i
+                  ><i data-lucide="star" class="w-4 h-4 fill-current"></i
+                  ><i data-lucide="star" class="w-4 h-4 fill-current"></i
+                  ><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                </div>
+                <blockquote
+                  data-template-id="t3-quote"
+                  class="canva-text italic"
+                  style="
+                    color: rgb(92, 64, 72);
+                    font-weight: 400;
+                    font-style: italic;
+                    font-size: 16px;
+                  "
+                >
+                  "Cocok banget buat hadiah. Teman-teman kantor semua suka.
+                  Pasti pesan lagi!"
+                </blockquote>
+                <figcaption class="mt-5 flex items-center gap-3">
+                  <img
+                    data-template-id="t3-img"
+                    loading="lazy"
+                    class="canva-image w-12 h-12 rounded-full object-cover"
+                    src="https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400"
+                    alt="Potret wanita elegan dengan latar cerah"
+                  />
+                  <div>
+                    <div
+                      data-template-id="t3-name"
+                      class="canva-text font-bold"
+                      style="
+                        color: rgb(94, 26, 63);
+                        font-weight: 700;
+                        font-style: normal;
+                        font-size: 16px;
+                      "
+                    >
+                      Siti Rahma
+                    </div>
+                    <div
+                      data-template-id="t3-role"
+                      class="canva-text text-xs"
+                      style="
+                        color: rgb(107, 74, 88);
+                        font-weight: 400;
+                        font-style: normal;
+                        font-size: 16px;
+                      "
+                    >
+                      Wirausaha
+                    </div>
+                  </div>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+      </main>
+      <!-- FOOTER -->
+      <footer class="canva-footer mt-8" style="background: var(--plum)">
+        <div
+          class="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid sm:grid-cols-3 gap-8 text-white/90"
+        >
+          <div>
+            <div class="flex items-center gap-2 mb-3">
+              <span
+                class="inline-flex w-9 h-9 rounded-full items-center justify-center"
+                style="background: var(--gold); color: var(--plum)"
+                ><i data-lucide="crown" class="w-5 h-5"></i
+              ></span>
+              <span
+                data-template-id="footer-brand"
+                class="canva-text font-display font-bold text-lg text-white"
+                style="
+                  color: rgb(255, 255, 255);
+                  font-weight: 700;
+                  font-style: normal;
+                  font-size: 16px;
+                "
+                >RATU PUDING</span
+              >
+            </div>
+            <p
+              data-template-id="footer-tagline"
+              class="canva-text text-sm text-white/70"
+              style="
+                color: rgb(255, 255, 255);
+                font-weight: 400;
+                font-style: normal;
+                font-size: 16px;
+              "
+            >
+              Puding premium buatan rumahan untuk setiap momen spesialmu.
+            </p>
+          </div>
+          <div>
+            <h3
+              data-template-id="footer-links-title"
+              class="canva-text font-semibold text-white mb-3"
+              style="
+                color: rgb(255, 255, 255);
+                font-weight: 600;
+                font-style: normal;
+                font-size: 19px;
+              "
+            >
+              Tautan
+            </h3>
+            <div class="flex flex-col gap-2 text-sm">
+              <button
+                onclick="showView('products')"
+                data-template-id="footer-link-1"
+                class="canva-link text-left text-white/75 hover:text-white"
+                style="
+                  color: rgb(255, 255, 255);
+                  font-weight: 400;
+                  font-style: normal;
+                  font-size: 16px;
+                "
+              >
+                Produk
+              </button>
+              <button
+                onclick="showView('tracking')"
+                data-template-id="footer-link-2"
+                class="canva-link text-left text-white/75 hover:text-white"
+                style="
+                  color: rgb(255, 255, 255);
+                  font-weight: 400;
+                  font-style: normal;
+                  font-size: 16px;
+                "
+              >
+                Tracking Pesanan
+              </button>
+              <button
+                onclick="showView('contact')"
+                data-template-id="footer-link-3"
+                class="canva-link text-left text-white/75 hover:text-white"
+                style="
+                  color: rgb(255, 255, 255);
+                  font-weight: 400;
+                  font-style: normal;
+                  font-size: 16px;
+                "
+              >
+                Kontak
+              </button>
+            </div>
+          </div>
+          <div>
+            <h3
+              data-template-id="footer-social-title"
+              class="canva-text font-semibold text-white mb-3"
+              style="
+                color: rgb(255, 255, 255);
+                font-weight: 600;
+                font-style: normal;
+                font-size: 19px;
+              "
+            >
+              Ikuti Kami
+            </h3>
+            <div class="flex gap-3">
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center hover:bg-white/25"
+                ><i data-lucide="instagram" class="w-4 h-4"></i
+              ></a>
+              <a
+                href="https://facebook.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center hover:bg-white/25"
+                ><i data-lucide="facebook" class="w-4 h-4"></i
+              ></a>
+              <a
+                href="https://wa.me/6281234567890"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center hover:bg-white/25"
+                ><i data-lucide="message-circle" class="w-4 h-4"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+        <div class="border-t border-white/10 py-4 text-center">
+          <p
+            data-template-id="footer-copy"
+            class="canva-text text-xs text-white/60"
+            style="
+              color: rgb(255, 255, 255);
+              font-weight: 400;
+              font-style: normal;
+              font-size: 16px;
+            "
+          >
+            © 2026 Ratu Puding. Semua hak dilindungi.
+          </p>
+        </div>
+      </footer>
+      <!-- PRODUCT DETAIL MODAL -->
+      <div
+        id="detail-modal"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-bg bg-black/50"
+      >
+        <div
+          class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl relative"
+        >
+          <button
+            onclick="closeDetail()"
+            class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-white/90 flex items-center justify-center shadow"
+            aria-label="Tutup"
+          >
+            <i data-lucide="x" class="w-5 h-5" style="color: var(--plum)"></i>
+          </button>
+          <img id="modal-img" alt="" class="w-full h-56 object-cover" />
+          <div class="p-6">
+            <span
+              data-template-id="modal-heading"
+              class="canva-tag inline-block px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wide"
+              style="
+                background: rgb(247, 217, 228);
+                color: rgb(94, 26, 63);
+                font-weight: 700;
+                font-style: normal;
+                font-size: 16px;
+              "
+              >Detail Produk</span
+            >
+            <h3
+              id="modal-name"
+              class="font-display font-bold text-2xl mt-2"
+              style="color: var(--plum)"
+            ></h3>
+            <p id="modal-desc" class="mt-2 text-sm" style="color: #6b4a58"></p>
+            <div class="mt-5 flex items-center justify-between gap-3">
+              <span
+                id="modal-price"
+                class="font-display font-bold text-2xl"
+                style="color: var(--rose)"
+              ></span>
+              <button
+                id="modal-add-btn"
+                data-template-id="modal-add"
+                class="canva-button px-6 py-3 rounded-full font-semibold text-white"
+                style="
+                  background: rgb(94, 26, 63);
+                  color: rgb(255, 255, 255);
+                  font-weight: 600;
+                  font-style: normal;
+                  font-size: 16px;
+                "
+              >
+                Tambah ke Keranjang
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- TOAST -->
+      <div
+        id="toast"
+        class="toast fixed bottom-6 left-1/2 -translate-x-1/2 z-50 opacity-0 pointer-events-none px-5 py-3 rounded-full shadow-lg text-white text-sm font-semibold flex items-center gap-2"
+        style="background: var(--plum)"
+      >
+        <i data-lucide="check-circle" class="w-4 h-4"></i>
+        <span
+          data-template-id="toast-text"
+          class="canva-text"
+          style="
+            color: rgb(255, 255, 255);
+            font-weight: 600;
+            font-style: normal;
+            font-size: 16px;
+          "
+          >Ditambahkan ke keranjang</span
+        >
+      </div>
+      <!-- cart item template -->
+      <template id="cart-item-tpl">
+        <div
+          data-template-id="cart-item"
+          class="canva-card cart-item bg-white rounded-2xl p-4 shadow-sm border border-rose-50 flex items-center gap-4"
+          data-id=""
+        >
+          <img
+            class="cart-item-img w-16 h-16 rounded-xl object-cover shrink-0"
+            alt=""
+          />
+          <div class="flex-1 min-w-0">
+            <h4
+              class="cart-item-name font-bold truncate"
+              style="color: var(--plum)"
+            ></h4>
+            <span class="cart-item-unit text-sm" style="color: #6b4a58"></span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button
+              class="qty-dec w-8 h-8 rounded-full border border-rose-200 flex items-center justify-center"
+              style="color: var(--plum)"
+              aria-label="Kurangi"
+            >
+              <i data-lucide="minus" class="w-4 h-4"></i>
+            </button>
+            <span
+              class="cart-item-qty w-6 text-center font-semibold"
+              style="color: var(--plum)"
+            ></span>
+            <button
+              class="qty-inc w-8 h-8 rounded-full border border-rose-200 flex items-center justify-center"
+              style="color: var(--plum)"
+              aria-label="Tambah"
+            >
+              <i data-lucide="plus" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <span
+            class="cart-item-total w-24 text-right font-bold shrink-0"
+            style="color: var(--rose)"
+          ></span>
+          <button
+            data-template-id="cart-item-remove"
+            class="canva-button item-remove text-xs font-semibold px-2 py-1 rounded shrink-0"
+            style="color: #c0392b"
+          ></button>
+        </div>
+      </template>
+    </div>
+    <script
+      src="/_sdk/719055fef2a85d14.editing_sdk.js"
+      integrity="sha512-kFqrdGgIiTOsu307feB5Cy3JVP9IayftsmCIZ0csxYBGuBmJQPhyvcnmKR8F0fTW97h5s1gAvz3SumI8zJ6OxQ=="
+    ></script>
+    <script>
+      // ---- View switching ----
+      function showView(name) {
+        document
+          .querySelectorAll(".view")
+          .forEach((v) => v.classList.remove("active"));
+        const el = document.getElementById("view-" + name);
+        if (el) el.classList.add("active");
+        document
+          .querySelectorAll(".nav-link")
+          .forEach((n) => n.classList.remove("current"));
+        const active = document.getElementById("nav-" + name);
+        if (active) active.classList.add("current");
+        document.getElementById("mobile-menu").classList.add("hidden");
+        if (name === "checkout") renderCheckout();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      document.getElementById("menu-btn").addEventListener("click", () => {
+        document.getElementById("mobile-menu").classList.toggle("hidden");
+      });
+
+      // ---- Category filter ----
+      function filterCat(cat) {
+        document
+          .querySelectorAll(".cat-btn")
+          .forEach((b) => b.classList.toggle("active", b.dataset.cat === cat));
+        let visible = 0;
+        document
+          .querySelectorAll("#product-grid [data-product]")
+          .forEach((card) => {
+            const show = cat === "all" || card.dataset.category === cat;
+            card.style.display = show ? "" : "none";
+            if (show) visible++;
+          });
+        document
+          .getElementById("no-products")
+          .classList.toggle("hidden", visible > 0);
+      }
+
+      // ---- Helpers ----
+      const formatIDR = (n) => "Rp " + Number(n).toLocaleString("id-ID");
+      function cardInfo(id) {
+        const card = document.querySelector('[data-product="' + id + '"]');
+        return {
+          id,
+          price: Number(card.dataset.price), // JS-owned price for maths
+          name: card.querySelector('[data-template-id="' + id + '-name"]')
+            .textContent,
+          img:
+            card
+              .querySelector('[data-template-id="' + id + '-img"]')
+              .getAttribute("src") || "",
+        };
+      }
+
+      // ---- Cart (in-memory) ----
+      let cart = []; // {id, qty}
+      function addToCart(id) {
+        const line = cart.find((c) => c.id === id);
+        if (line) line.qty++;
+        else cart.push({ id, qty: 1 });
+        updateBadge();
+        renderCart();
+        showToast();
+      }
+      function changeQty(id, delta) {
+        const line = cart.find((c) => c.id === id);
+        if (!line) return;
+        line.qty += delta;
+        if (line.qty <= 0) cart = cart.filter((c) => c.id !== id);
+        updateBadge();
+        renderCart();
+      }
+      function removeItem(id) {
+        cart = cart.filter((c) => c.id !== id);
+        updateBadge();
+        renderCart();
+      }
+      function cartTotal() {
+        return cart.reduce((s, c) => s + cardInfo(c.id).price * c.qty, 0);
+      }
+      function updateBadge() {
+        const count = cart.reduce((s, c) => s + c.qty, 0);
+        document.getElementById("cart-badge").textContent = count;
+      }
+
+      function renderCart() {
+        const empty = document.getElementById("cart-empty");
+        const content = document.getElementById("cart-content");
+        const list = document.getElementById("cart-list");
+        if (cart.length === 0) {
+          empty.classList.remove("hidden");
+          content.classList.add("hidden");
+          list.innerHTML = "";
+          return;
+        }
+        empty.classList.add("hidden");
+        content.classList.remove("hidden");
+
+        const existing = new Map(
+          [...list.children].map((el) => [el.dataset.id, el]),
+        );
+        cart.forEach((line) => {
+          const info = cardInfo(line.id);
+          let row = existing.get(line.id);
+          if (!row) {
+            row = document
+              .getElementById("cart-item-tpl")
+              .content.firstElementChild.cloneNode(true);
+            row.dataset.id = line.id;
+            row
+              .querySelector(".qty-dec")
+              .addEventListener("click", () => changeQty(line.id, -1));
+            row
+              .querySelector(".qty-inc")
+              .addEventListener("click", () => changeQty(line.id, 1));
+            row
+              .querySelector(".item-remove")
+              .addEventListener("click", () => removeItem(line.id));
+            list.appendChild(row);
+          } else {
+            existing.delete(line.id);
+          }
+          row.querySelector(".cart-item-img").src = info.img;
+          row.querySelector(".cart-item-name").textContent = info.name;
+          row.querySelector(".cart-item-unit").textContent = formatIDR(
+            info.price,
+          );
+          row.querySelector(".cart-item-qty").textContent = line.qty;
+          row.querySelector(".cart-item-total").textContent = formatIDR(
+            info.price * line.qty,
+          );
+        });
+        existing.forEach((el) => el.remove());
+        document.getElementById("cart-subtotal").textContent =
+          formatIDR(cartTotal());
+        lucide.createIcons();
+      }
+
+      // ---- Detail modal ----
+      function openDetail(id) {
+        const info = cardInfo(id);
+        const card = document.querySelector('[data-product="' + id + '"]');
+        document.getElementById("modal-img").src = info.img;
+        document.getElementById("modal-name").textContent = info.name;
+        document.getElementById("modal-desc").textContent = card.querySelector(
+          '[data-template-id="' + id + '-desc"]',
+        ).textContent;
+        document.getElementById("modal-price").textContent = formatIDR(
+          info.price,
+        );
+        document.getElementById("modal-add-btn").onclick = () => {
+          addToCart(id);
+          closeDetail();
+        };
+        const m = document.getElementById("detail-modal");
+        m.classList.remove("hidden");
+        m.classList.add("flex");
+      }
+      function closeDetail() {
+        const m = document.getElementById("detail-modal");
+        m.classList.add("hidden");
+        m.classList.remove("flex");
+      }
+      document.getElementById("detail-modal").addEventListener("click", (e) => {
+        if (e.target.id === "detail-modal") closeDetail();
+      });
+
+      // ---- Toast ----
+      let toastTimer;
+      function showToast() {
+        const t = document.getElementById("toast");
+        t.classList.remove("opacity-0");
+        t.classList.add("opacity-100");
+        t.style.transform = "translate(-50%,-8px)";
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          t.classList.add("opacity-0");
+          t.classList.remove("opacity-100");
+          t.style.transform = "translate(-50%,0)";
+        }, 1800);
+      }
+
+      // ---- Checkout ----
+      function renderCheckout() {
+        const list = document.getElementById("co-summary-list");
+        list.innerHTML = "";
+        cart.forEach((line) => {
+          const info = cardInfo(line.id);
+          const row = document.createElement("div");
+          row.className = "flex justify-between";
+          row.innerHTML =
+            '<span style="color:#6b4a58">' +
+            info.name +
+            " × " +
+            line.qty +
+            '</span><span style="color:var(--plum);font-weight:600">' +
+            formatIDR(info.price * line.qty) +
+            "</span>";
+          list.appendChild(row);
+        });
+        document.getElementById("co-total").textContent =
+          formatIDR(cartTotal());
+      }
+      document
+        .getElementById("checkout-form")
+        .addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (cart.length === 0) {
+            showView("cart");
+            return;
+          }
+          const btn = e.target.querySelector("button[type=submit]");
+          btn.disabled = true;
+          const num =
+            "RP-" +
+            Date.now().toString().slice(-6) +
+            "-" +
+            Math.floor(Math.random() * 90 + 10);
+          document.getElementById("order-number").textContent = num;
+          document.getElementById("checkout-body").classList.add("hidden");
+          document
+            .getElementById("checkout-success")
+            .classList.remove("hidden");
+          cart = [];
+          updateBadge();
+          renderCart();
+          lucide.createIcons();
+          setTimeout(() => {
+            e.target.reset();
+            btn.disabled = false;
+          }, 300);
+        });
+
+      // ---- Tracking (demo) ----
+      document.getElementById("track-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = document.getElementById("track-input").value.trim();
+        const hint = document.getElementById("track-hint");
+        const result = document.getElementById("track-result");
+        if (!val) {
+          hint.textContent = "Masukkan nomor pesanan terlebih dahulu.";
+          hint.classList.remove("hidden");
+          result.classList.add("hidden");
+          return;
+        }
+        hint.classList.add("hidden");
+        document.getElementById("track-order-id").textContent =
+          val.toUpperCase();
+        result.classList.remove("hidden");
+        lucide.createIcons();
+      });
+
+      // ---- Contact (demo) ----
+      document
+        .getElementById("contact-form")
+        .addEventListener("submit", (e) => {
+          e.preventDefault();
+          const msg = document.getElementById("ct-success");
+          msg.textContent =
+            "Terima kasih! Pesan Anda telah terkirim. Kami akan segera menghubungi Anda. (Demo)";
+          msg.classList.remove("hidden");
+          e.target.reset();
+          setTimeout(() => msg.classList.add("hidden"), 5000);
+        });
+
+      // init
+      lucide.createIcons();
+      updateBadge();
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'a1a542c9549ec6e5',t:'MTc4MzkxMzk3MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener)
+            document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState &&
+                ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>
